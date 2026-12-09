@@ -59,6 +59,7 @@ export default function App() {
   // 视图 ↔ URL hash 双向同步；未绑定桌台时只有 home 可达，其余地址回落到 home
   const canView = useCallback((view: ViewName) => view === 'home' || !!state.table, [state.table])
   const navigate = useCallback((view: ViewName) => dispatch({ type: 'SET_VIEW', view }), [])
+  const consumePendingProduct = useCallback(() => dispatch({ type: 'CLEAR_PENDING_PRODUCT' }), [])
   useViewRoute(state.view, { onNavigate: navigate, canView })
 
   useEffect(() => {
@@ -87,7 +88,14 @@ export default function App() {
   }
 
   if (state.view === 'home' || !state.table) {
-    return <HomeView onBind={(table) => dispatch({ type: 'BIND_TABLE', table })} />
+    return (
+      <HomeView
+        table={state.table}
+        soldOut={state.soldOut}
+        onBind={(table) => dispatch({ type: 'BIND_TABLE', table })}
+        onSelectRecommended={(productId) => dispatch({ type: 'OPEN_RECOMMENDED', productId })}
+      />
+    )
   }
 
   if (state.view === 'welcome') {
@@ -112,7 +120,13 @@ export default function App() {
       {state.view === 'menu' && (
         <main className="mx-auto grid max-w-7xl gap-6 px-4 py-5 pb-28 lg:grid-cols-3 lg:px-6 lg:py-7 lg:pb-8">
           <div className="lg:col-span-2">
-            <MenuView diners={state.diners} soldOut={state.soldOut} onAdd={(item) => dispatch({ type: 'ADD_CART', item })} />
+            <MenuView
+              diners={state.diners}
+              soldOut={state.soldOut}
+              onAdd={(item) => dispatch({ type: 'ADD_CART', item })}
+              pendingProductId={state.pendingProductId}
+              onPendingConsumed={consumePendingProduct}
+            />
           </div>
           <aside className="hidden lg:block">
             <div className="sticky top-28">

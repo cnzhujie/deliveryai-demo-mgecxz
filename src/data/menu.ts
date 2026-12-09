@@ -66,4 +66,11 @@ export const products: Product[] = [
   },
 ]
 
+// 首页首屏推荐口径：仅带招牌类标识的菜品，保持数据声明顺序，最多 4 道。
+const RECOMMENDED_BADGES = ['menu.badge.popular', 'menu.badge.signature', 'menu.badge.chef', 'menu.badge.new']
+
+export const recommendedProducts = products
+  .filter((product) => !!product.badge && RECOMMENDED_BADGES.includes(product.badge))
+  .slice(0, 4)
+
 export const getProduct = (id: string) => products.find((product) => product.id === id)
