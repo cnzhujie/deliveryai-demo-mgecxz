@@ -13,6 +13,7 @@ export const initialState: AppState = {
   services: [],
   paid: false,
   lastMessage: i18next.t('message.welcome'),
+  pendingProductId: null,
 }
 
 const stageMessages: Record<string, string> = {
@@ -27,7 +28,18 @@ const localeForLanguage = (lang: string) => (lang === 'en' ? 'en-US' : 'zh-CN')
 export function orderReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'BIND_TABLE':
+      // 首页推荐位已记录待点菜品时，选桌后跳过欢迎页直接进入菜单并打开该菜详情。
+      if (state.pendingProductId) {
+        return { ...state, table: action.table, view: 'menu', lastMessage: i18next.t('message.bind_table_open_dish', { table: action.table }) }
+      }
       return { ...state, table: action.table, view: 'welcome', lastMessage: i18next.t('message.bind_table', { table: action.table }) }
+    case 'OPEN_RECOMMENDED':
+      // 未绑桌台时仅记录意图（首页就地提示选桌）；已绑桌台直接进入菜单详情。
+      return state.table
+        ? { ...state, view: 'menu', pendingProductId: action.productId, lastMessage: i18next.t('message.bind_table_open_dish', { table: state.table }) }
+        : { ...state, pendingProductId: action.productId }
+    case 'CLEAR_PENDING_PRODUCT':
+      return state.pendingProductId ? { ...state, pendingProductId: null } : state
     case 'SET_VIEW':
       return { ...state, view: action.view }
     case 'ADD_CART': {

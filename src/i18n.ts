@@ -63,6 +63,11 @@ const resources = {
           window: '窗边',
         },
       },
+      home: {
+        recommend_title: '今日招牌推荐',
+        recommend_hint: '点击菜品，选桌后直达点餐',
+        recommend_select_table: '请先选择桌台，选定后将为您打开该菜品',
+      },
       welcome: {
         badge: '欢迎光临',
         title: '欢迎光临沸点！',
@@ -222,6 +227,7 @@ const resources = {
       },
       message: {
         bind_table: '已绑定 {{table}}，欢迎光临',
+        bind_table_open_dish: '已绑定 {{table}}，正在打开菜品详情',
         add_cart: '{{name}} 点了 {{dish}}',
         order_submitted: '订单提交成功',
         order_additional: '加菜已提交后厨',
@@ -300,6 +306,11 @@ const resources = {
           room: 'Private Room',
           window: 'Window Seat',
         },
+      },
+      home: {
+        recommend_title: "Today's Signature Picks",
+        recommend_hint: 'Tap a dish, pick a table and jump right in',
+        recommend_select_table: 'Pick a table first — we will open this dish for you',
       },
       welcome: {
         badge: 'Welcome',
@@ -460,6 +471,7 @@ const resources = {
       },
       message: {
         bind_table: 'Table {{table}} bound, welcome!',
+        bind_table_open_dish: 'Table {{table}} bound, opening dish details',
         add_cart: '{{name}} ordered {{dish}}',
         order_submitted: 'Order submitted successfully',
         order_additional: 'Additional dishes sent to kitchen',

@@ -51,6 +51,8 @@ export interface AppState {
   services: ServiceRequest[]
   paid: boolean
   lastMessage: string
+  /** 首页推荐位待打开的菜品意图；仅在内存中传递，不持久化、不进 URL。 */
+  pendingProductId: string | null
 }
 
 export type AppAction =
@@ -67,3 +69,5 @@ export type AppAction =
   | { type: 'PAY' }
   | { type: 'RESET' }
   | { type: 'SET_MESSAGE'; message: string }
+  | { type: 'OPEN_RECOMMENDED'; productId: string }
+  | { type: 'CLEAR_PENDING_PRODUCT' }
