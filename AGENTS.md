@@ -11,7 +11,7 @@
 
 ## 技术栈
 
-React 18 · TypeScript ~5.6 · Vite 6 · Tailwind CSS 3.4 · Radix UI（Dialog）· lucide-react · class-variance-authority · i18next（中/英）· Playwright（E2E）。状态用 `useReducer` 内存态管理；ESM；路径别名 `@` → `src/`。
+React 18 · TypeScript ~5.6 · Vite 6 · Tailwind CSS 3.4 · Radix UI（Dialog）· lucide-react · class-variance-authority · i18next（中/英）· Vitest（单元测试）· Playwright（E2E）。状态用 `useReducer` 内存态管理；ESM；路径别名 `@` → `src/`。
 
 ## 目录结构
 
@@ -23,7 +23,9 @@ src/
 ├── i18n.ts                # i18next 初始化 + zh/en 资源
 ├── index.css              # 基础样式、老人模式、过渡、自定义 utilities
 ├── state/orderReducer.ts  # 订单/购物车/服务/售罄/支付 reducer
+├── state/orderReducer.test.ts # reducer 状态机单元测试（含首页推荐菜意图）
 ├── data/menu.ts           # 菜品/分类/桌台静态数据
+├── data/menu.test.ts      # 推荐筛选与菜品查询单元测试
 ├── hooks/useElderlyMode.ts# 老人模式：localStorage + html.elderly
 ├── hooks/useViewRoute.ts  # 视图 ↔ URL hash 双向同步（含深链接/非法地址纠正）
 ├── lib/utils.ts           # cn（类名合并）、money（¥ 格式化）
@@ -70,6 +72,7 @@ playwright.config.ts       # E2E 配置
 | `npm ci` / `npm install` | 安装依赖（缺 `node_modules` 时先装） |
 | `npm run build` | `tsc -b && vite build`，产物到 `dist/` |
 | `npm run lint` | ESLint，零警告通过 |
+| `npm run test` | Vitest 单元测试（`src/**/*.test.ts`） |
 | `npx tsc -b --noEmit` | 仅类型检查 |
 | `npx playwright test` | E2E，webServer 自动拉起 `npm run dev` |
 
